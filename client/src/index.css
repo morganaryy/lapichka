@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --color-cream-50: #fbf9f5;
+  --color-cream-100: #f5f0e7;
+  --color-cream-200: #e9dfd1;
+  --color-cream-300: #d8cab7;
+
+  --color-ink-900: #1c2a26;
+  --color-ink-700: #3b4b46;
+  --color-ink-600: #4f5f5a;
+  --color-ink-500: #65736e;
+  --color-ink-400: #8b9793;
+
+  --color-forest-50: #eef6f2;
+  --color-forest-100: #dcebe4;
+  --color-forest-200: #b9d6c8;
+  --color-forest-300: #8eb9a5;
+  --color-forest-400: #5d977e;
+  --color-forest-500: #3b7c64;
+  --color-forest-600: #2c6350;
+  --color-forest-700: #244f41;
+  --color-forest-800: #1e3f35;
+  --color-forest-900: #18332b;
+
+  --color-clay-50: #fdf3ee;
+  --color-clay-100: #fbe4d8;
+  --color-clay-200: #f6cbb7;
+  --color-clay-400: #e8956c;
+  --color-clay-500: #dd7b4e;
+  --color-clay-600: #c9653a;
+
+  --color-sun-100: #fdf3d7;
+  --color-sun-200: #fae5ad;
+  --color-sun-400: #efb84a;
+  --color-sun-500: #e4a52e;
+
+  --shadow-soft: 0 24px 60px -28px rgba(28, 42, 38, 0.35);
+  --shadow-card: 0 2px 6px rgba(28, 42, 38, 0.04), 0 18px 36px -24px rgba(28, 42, 38, 0.25);
+
+  --animate-fade-up: fade-up 0.35s ease both;
+  --animate-fade-in: fade-in 0.2s ease both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 font-sans text-ink-900 antialiased;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    @apply bg-forest-200 text-forest-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-forest-600;
+  }
+
+  .card {
+    @apply rounded-3xl border border-cream-200/80 bg-white;
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-forest-600 text-white shadow-sm hover:bg-forest-700 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply border border-forest-200 bg-white text-forest-800 hover:border-forest-300 hover:bg-forest-50 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-ink-700 hover:bg-forest-50 hover:text-forest-800;
+  }
+
+  .btn-danger {
+    @apply bg-rose-600 text-white hover:bg-rose-700 active:scale-[0.98];
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3.5 text-base;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-cream-200 bg-white px-4 py-3 text-sm text-ink-900 outline-none transition placeholder:text-ink-400 focus:border-forest-400 focus:ring-4 focus:ring-forest-100;
+  }
+
+  .input:disabled {
+    @apply bg-cream-50 text-ink-500;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-700;
+  }
+
+  .select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2365736e' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 1rem;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-2xl bg-cream-200/70;
+  }
+}
